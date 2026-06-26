@@ -16,8 +16,10 @@ export default function VerifyOtpPage() {
 
   useEffect(() => {
     inputRefs.current[0]?.focus();
-    const stored = sessionStorage.getItem("signup_email");
-    if (stored) setEmail(stored);
+    if (typeof window !== "undefined") {
+      const stored = sessionStorage.getItem("signup_email");
+      if (stored) setEmail(stored);
+    }
   }, []);
 
   const handleChange = (element: HTMLInputElement, index: number) => {

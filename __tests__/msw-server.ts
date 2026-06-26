@@ -22,10 +22,7 @@ export const handlers = [
   }),
 
   // GET /api/exchange-rates
-  http.get('*/api/exchange-rates', ({ request }) => {
-    const url = new URL(request.url);
-    const from = url.searchParams.get('from');
-    const to = url.searchParams.get('to');
+  http.get('*/api/exchange-rates', () => {
     return HttpResponse.json({ rate: 1500 });
   }),
 

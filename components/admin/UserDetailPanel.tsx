@@ -16,8 +16,6 @@ export function UserDetailPanel({ user, onClose }: UserDetailPanelProps) {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   useEffect(() => {
-    setCurrentUser(user); // Reset when user prop changes
-    
     async function fetchDetails() {
       try {
         setDetailsLoading(true);
@@ -33,7 +31,7 @@ export function UserDetailPanel({ user, onClose }: UserDetailPanelProps) {
     }
     
     fetchDetails();
-  }, [user]);
+  }, [user.id]);
 
   const handleCopyWallet = () => {
     navigator.clipboard.writeText(currentUser.walletAddress);

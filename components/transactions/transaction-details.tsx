@@ -28,7 +28,6 @@ export function TransactionDetails({ transaction, open, onClose }: TransactionDe
 
     useEffect(() => {
         if (!open || !transaction?.id) {
-            setDetail(null);
             return;
         }
         let cancelled = false;
@@ -46,6 +45,7 @@ export function TransactionDetails({ transaction, open, onClose }: TransactionDe
         fetchDetail();
         return () => {
             cancelled = true;
+            setDetail(null);
         };
     }, [open, transaction?.id, transaction]); 
 

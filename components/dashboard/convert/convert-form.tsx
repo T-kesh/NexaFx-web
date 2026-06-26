@@ -52,30 +52,32 @@ export function ConvertForm() {
 
     useEffect(() => {
         if (!fromCurrency || !toCurrency) return;
-        setIsLoadingRate(true);
-        setRateError(null);
         
-        fetch(`/api/exchange-rates?from=${fromCurrency}&to=${toCurrency}`)
-            .then(res => {
+        const fetchExchangeRate = async () => {
+            setIsLoadingRate(true);
+            setRateError(null);
+            
+            try {
+                const res = await fetch(`/api/exchange-rates?from=${fromCurrency}&to=${toCurrency}`);
                 if (!res.ok) throw new Error("Failed to fetch rate");
-                return res.json();
-            })
-            .then(data => {
+                const data = await res.json();
+                
                 if (data.rate) {
                     setExchangeRate(Number(data.rate));
                 } else {
                     setExchangeRate(0);
                     setRateError("Rates unavailable");
                 }
-            })
-            .catch(err => {
+            } catch (err) {
                 console.error(err);
                 setExchangeRate(0);
                 setRateError("Rates unavailable");
-            })
-            .finally(() => {
+            } finally {
                 setIsLoadingRate(false);
-            });
+            }
+        };
+        
+        fetchExchangeRate();
     }, [fromCurrency, toCurrency]);
 
     const convertedAmount = useMemo(() => {

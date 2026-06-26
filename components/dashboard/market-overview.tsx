@@ -92,8 +92,11 @@ export function MarketOverview() {
   };
 
   useEffect(() => {
-    fetchRates();
-    const interval = setInterval(fetchRates, 60000);
+    const fetchRatesWrapper = () => {
+      fetchRates();
+    };
+    fetchRatesWrapper();
+    const interval = setInterval(fetchRatesWrapper, 60000);
     return () => clearInterval(interval);
   }, []);
 

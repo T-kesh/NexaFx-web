@@ -7,6 +7,29 @@ import { useRouter } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { forgotPassword } from "@/lib/api/auth";
 
+const ConfirmationModal = () => (
+    <div className="w-full max-w-2xl bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-12 sm:p-20 flex flex-col items-center text-center animate-in fade-in zoom-in duration-700 ">
+        <div className="relative mb-10">
+            <div className="absolute inset-0 bg-green-100 rounded-full animate-ping opacity-20 scale-150 duration-1000" />
+            <CheckCircle2
+                size={120}
+                className="text-[#22C55E] relative z-10"
+                strokeWidth={1.5}
+            />
+        </div>
+
+        <h1 className="sm:text-2xl md:text-3xl font-black text-zinc-900 tracking-tight mb-4 uppercase">
+            Reset Code Sent
+        </h1>
+
+        <div className="space-y-6">
+            <p className="text-zinc-500 sm:text-lg md:text-xl font-medium max-w-sm mx-auto">
+                Check your email for a reset code
+            </p>
+        </div>
+    </div>
+);
+
 export default function ForgotPasswordPage() {
     const router = useRouter();
     const [email, setEmail] = useState("");
@@ -58,29 +81,6 @@ export default function ForgotPasswordPage() {
     */
         }
     };
-
-    const ConfirmationModal = () => (
-        <div className="w-full max-w-2xl bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-12 sm:p-20 flex flex-col items-center text-center animate-in fade-in zoom-in duration-700 ">
-            <div className="relative mb-10">
-                <div className="absolute inset-0 bg-green-100 rounded-full animate-ping opacity-20 scale-150 duration-1000" />
-                <CheckCircle2
-                    size={120}
-                    className="text-[#22C55E] relative z-10"
-                    strokeWidth={1.5}
-                />
-            </div>
-
-            <h1 className="sm:text-2xl md:text-3xl font-black text-zinc-900 tracking-tight mb-4 uppercase">
-                Reset Code Sent
-            </h1>
-
-            <div className="space-y-6">
-                <p className="text-zinc-500 sm:text-lg md:text-xl font-medium max-w-sm mx-auto">
-                    Check your email for a reset code
-                </p>
-            </div>
-        </div>
-    );
 
     return (
         <div className="min-h-screen bg-linear-to-br from-[#A0C3FD] to-[#FFE79C]">
