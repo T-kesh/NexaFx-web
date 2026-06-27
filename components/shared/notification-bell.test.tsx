@@ -22,9 +22,6 @@ describe("NotificationBell", () => {
     );
 
     render(<NotificationBell />);
-    
-    const { fetchUnreadCount } = useNotificationsStore.getState();
-    await fetchUnreadCount();
 
     await waitFor(() => {
       const badge = document.querySelector(".bg-red-500");

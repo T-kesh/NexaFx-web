@@ -1,14 +1,20 @@
 "use client";
 
 import { Bell } from "lucide-react";
+import { useEffect } from "react";
 import { useNotificationsStore } from "@/hooks/use-notifications-store";
 import { NotificationsPanel } from "@/components/notifications";
 
 export function NotificationBell() {
   const {
     unreadCount,
+    fetchUnreadCount,
     toggle: toggleNotifications,
   } = useNotificationsStore();
+
+  useEffect(() => {
+    fetchUnreadCount();
+  }, [fetchUnreadCount]);
 
   return (
     <div className="relative">

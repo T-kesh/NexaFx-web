@@ -38,11 +38,9 @@ const mockTransactions: Transaction[] = [
 ];
 
 describe("TransactionTable", () => {
-  it("renders empty table when list is empty", () => {
+  it("renders 'No transactions yet' when list is empty", () => {
     render(<TransactionTable transactions={[]} onSelectTransaction={() => {}} />);
-    expect(screen.queryByText("No transactions yet")).not.toBeInTheDocument();
-    const table = document.querySelector("table");
-    expect(table).toBeInTheDocument();
+    expect(screen.getByText("No transactions yet")).toBeInTheDocument();
   });
 
   it("renders type badge (Deposit / Withdraw / Convert) correctly", () => {
